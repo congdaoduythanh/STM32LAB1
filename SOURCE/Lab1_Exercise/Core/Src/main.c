@@ -61,32 +61,6 @@ static void MX_GPIO_Init(void);
   * @brief  The application entry point.
   * @retval int
   */
-
-uint8_t segTable[10] = {
-		// gfedcba
-	    0b1000000, // 0
-	    0b1111001, // 1
-	    0b0100100, // 2
-	    0b0110000, // 3
-	    0b0011001, // 4
-	    0b0010010, // 5
-	    0b0000010, // 6
-	    0b1111000, // 7
-	    0b0000000, // 8
-	    0b0010000  // 9
-};
-
-void display7SEG(int num){
-    uint8_t code = segTable[num];
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, (code & 0x01) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, (code & 0x02) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, (code & 0x04) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, (code & 0x08) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, (code & 0x10) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, (code & 0x20) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, (code & 0x40) ? GPIO_PIN_SET : GPIO_PIN_RESET);
-}
-
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -117,13 +91,8 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  int num = 0;
   while (1)
   {
-	    display7SEG(num);
-	    num++;
-	    if(num == 10) num = 0;
-	    HAL_Delay(1000);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
