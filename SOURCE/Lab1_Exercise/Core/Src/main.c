@@ -115,15 +115,27 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  int num = 0;
+  int hour=4, minute=15, second=0;
   while (1)
   {
 	    clearAllClock();
-	    setNumberOnClock(num);
-	    num++;
-	    if(num == 12) num = 0;
+	    setNumberOnClock(hour % 12);
+	    setNumberOnClock(minute / 5);
+	    setNumberOnClock(second / 5);
 
 	    HAL_Delay(1000);
+	    second++;
+	    if(second >= 60){
+	        second = 0;
+	        minute++;
+	    }
+	    if(minute >= 60){
+	        minute = 0;
+	        hour++;
+	    }
+	    if(hour >= 12){
+	        hour = 0;
+	    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
