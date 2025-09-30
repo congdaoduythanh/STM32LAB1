@@ -61,6 +61,46 @@ static void MX_GPIO_Init(void);
   * @brief  The application entry point.
   * @retval int
   */
+
+void clearAllTraffic(){ //clear all leds
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_RESET);
+}
+
+void setB(int red, int green, int yellow){ // NORTH: Led 1, 2, 3
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, yellow);
+}
+void setD(int red, int green, int yellow){ // EAST: Led 10, 11, 12
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, yellow);
+}
+void setN(int red, int green, int yellow){ // SOUTH: Led 7, 8, 9
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, yellow);
+}
+void setT(int red, int green, int yellow){ // WEST: Led 4, 5, 6
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, yellow);
+}
+
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -91,31 +131,46 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  int counter = 0;
   int state = 0;
+  int countdown = 3;
   while (1)
   {
-	    if(state == 0){
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_SET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET);
-	        if(counter == 5){ state = 1; counter = 0; }
+	    clearAllTraffic();
+
+	    if(state == 0){ // B-N: red; D-T: green 3s
+	        setB(1,0,0);
+	        setN(1,0,0);
+	        setD(0,1,0);
+	        setT(0,1,0);
 	    }
-	    else if(state == 1){
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET);
-	        if(counter == 2){ state = 2; counter = 0; }
+	    else if(state == 1){ // B-N: red; D-T: yellow 2s
+	        setB(1,0,0);
+	        setN(1,0,0);
+	        setD(0,0,1);
+	        setT(0,0,1);
 	    }
-	    else if(state == 2){
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_SET);
-	        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
-	        if(counter == 3){ state = 0; counter = 0; }
+	    else if(state == 2){ // B-N: green; D-T: red 3s
+	        setD(1,0,0);
+	        setT(1,0,0);
+	        setB(0,1,0);
+	        setN(0,1,0);
+	    }
+	    else if(state == 3){ // B-N: yellow; D-T: red 3s
+	        setD(1,0,0);
+	        setT(1,0,0);
+	        setB(0,0,1);
+	        setN(0,0,1);
 	    }
 
 	    HAL_Delay(1000);
-	    counter++;
+	    countdown--;
+
+	    if(countdown == 0){
+	        if(state == 0){ state = 1; countdown = 2; }
+	        else if(state == 1){ state = 2; countdown = 3; }
+	        else if(state == 2){ state = 3; countdown = 2; }
+	        else if(state == 3){ state = 0; countdown = 3; }
+	    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
