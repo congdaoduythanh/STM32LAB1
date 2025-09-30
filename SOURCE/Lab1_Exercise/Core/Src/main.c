@@ -61,6 +61,85 @@ static void MX_GPIO_Init(void);
   * @brief  The application entry point.
   * @retval int
   */
+
+uint8_t segTable[10] = {
+		// gfedcba
+	    0b1000000, // 0
+	    0b1111001, // 1
+	    0b0100100, // 2
+	    0b0110000, // 3
+	    0b0011001, // 4
+	    0b0010010, // 5
+	    0b0000010, // 6
+	    0b1111000, // 7
+	    0b0000000, // 8
+	    0b0010000  // 9
+};
+
+void display7SEG1(int num){
+    uint8_t code = segTable[num];
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, (code & 0x01) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, (code & 0x02) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, (code & 0x04) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, (code & 0x08) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_4, (code & 0x10) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_5, (code & 0x20) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, (code & 0x40) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+
+void display7SEG2(int num){
+    uint8_t code = segTable[num];
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, (code & 0x01) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_8, (code & 0x02) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_9, (code & 0x04) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_10, (code & 0x08) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_11, (code & 0x10) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_12, (code & 0x20) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_13, (code & 0x40) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+
+void clearAllTraffic(){ //clear all leds
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_RESET);
+
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_RESET);
+}
+
+void setB(int red, int green, int yellow){ // B: Led 1, 2, 3
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6, yellow);
+}
+
+void setD(int red, int green, int yellow){ // D: Led 10, 11, 12
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_9, yellow);
+}
+
+void setN(int red, int green, int yellow){ // N: Led 7, 8, 9
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_10, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_11, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, yellow);
+}
+
+void setT(int red, int green, int yellow){ // T: Led 4, 5, 6
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_13, red);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_14, green);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, yellow);
+}
+
 int main(void)
 {
   /* USER CODE BEGIN 1 */
@@ -91,8 +170,57 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  int statebn = 0;
+  int statedt = 0;
+  int countdownbn = 5;
+  int countdowndt = 3;
   while (1)
   {
+	    clearAllTraffic();
+
+	    if(statebn == 0 && statedt == 0){ // B-N: red; Đ-T: green 3s
+	        setB(1,0,0);
+	        setN(1,0,0);
+	        setD(0,1,0);
+	        setT(0,1,0);
+	    }
+	    else if(statebn == 0 && statedt == 1){ // B-N: red; Đ-T: yellow 2s
+	        setB(1,0,0);
+	        setN(1,0,0);
+	        setD(0,0,1);
+	        setT(0,0,1);
+	    }
+	    else if(statebn == 1 && statedt == 2){ // B-N: green; Đ-T: red 3s
+	        setD(1,0,0);
+	        setT(1,0,0);
+	        setB(0,1,0);
+	        setN(0,1,0);
+	    }
+	    else if(statebn == 2 && statedt == 2){ // B-N: yellow; Đ-T: red 2s
+	        setD(1,0,0);
+	        setT(1,0,0);
+	        setB(0,0,1);
+	        setN(0,0,1);
+	    }
+
+	    display7SEG1(countdownbn);
+	    display7SEG2(countdowndt);
+
+	    HAL_Delay(1000);
+	    countdownbn--;
+	    countdowndt--;
+
+	    if(countdownbn == 0){
+	        if(statebn == 0){ statebn = 1; countdownbn = 3; }
+	        else if(statebn == 1){ statebn = 2; countdownbn = 2; }
+	        else if(statebn == 2){ statebn = 0; countdownbn = 5; }
+	    }
+
+	    if(countdowndt == 0){
+	        if(statedt == 0){ statedt = 1; countdowndt = 2; }
+	        else if(statedt == 1){ statedt = 2; countdowndt = 5; }
+	        else if(statedt == 2){ statedt = 0; countdowndt = 3; }
+	    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
