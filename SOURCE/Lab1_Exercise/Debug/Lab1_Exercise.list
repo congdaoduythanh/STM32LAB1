@@ -27,23 +27,23 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000029  00000000  00000000  0002000c  2**0
                   CONTENTS, READONLY
- 12 .debug_info   00003014  00000000  00000000  00020035  2**0
+ 12 .debug_info   0000303a  00000000  00000000  00020035  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 00000eaa  00000000  00000000  00023049  2**0
+ 13 .debug_abbrev 00000eaa  00000000  00000000  0002306f  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 000003e0  00000000  00000000  00023ef8  2**3
+ 14 .debug_aranges 000003e8  00000000  00000000  00023f20  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_ranges 00000358  00000000  00000000  000242d8  2**3
+ 15 .debug_ranges 00000360  00000000  00000000  00024308  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  00015529  00000000  00000000  00024630  2**0
+ 16 .debug_macro  00015529  00000000  00000000  00024668  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   000045a2  00000000  00000000  00039b59  2**0
+ 17 .debug_line   000045c0  00000000  00000000  00039b91  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00079802  00000000  00000000  0003e0fb  2**0
+ 18 .debug_str    00079815  00000000  00000000  0003e151  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000053  00000000  00000000  000b78fd  2**0
+ 19 .comment      00000053  00000000  00000000  000b7966  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00000d70  00000000  00000000  000b7950  2**2
+ 20 .debug_frame  00000d94  00000000  00000000  000b79bc  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -176,6 +176,9 @@ void setNumberOnClock(int num) {
  8000208:	40010800 	.word	0x40010800
 
 0800020c <main>:
+void clearNumberOnClock(int num) {
+    HAL_GPIO_WritePin(GPIOA, (1 << (num + 4)), GPIO_PIN_RESET);
+}
 
 int main(void)
 {

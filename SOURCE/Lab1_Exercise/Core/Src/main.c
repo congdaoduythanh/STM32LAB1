@@ -81,6 +81,10 @@ void setNumberOnClock(int num) {
     HAL_GPIO_WritePin(GPIOA, (1 << (num + 4)), GPIO_PIN_SET);
 }
 
+void clearNumberOnClock(int num) {
+    HAL_GPIO_WritePin(GPIOA, (1 << (num + 4)), GPIO_PIN_RESET);
+}
+
 int main(void)
 {
   /* USER CODE BEGIN 1 */
