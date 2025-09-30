@@ -37,3 +37,74 @@ Finished building: Lab1_Exercise.hex
  
 Finished building: Lab1_Exercise.list
  
+21:47:31 **** Incremental Build of configuration Debug for project Lab1_Exercise ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:96:6: warning: implicit declaration of function 'clearAllClock' [-Wimplicit-function-declaration]
+   96 |      clearAllClock();
+      |      ^~~~~~~~~~~~~
+../Core/Src/main.c:97:6: warning: implicit declaration of function 'setNumberOnClock' [-Wimplicit-function-declaration]
+   97 |      setNumberOnClock(num);
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:97:23: error: 'num' undeclared (first use in this function)
+   97 |      setNumberOnClock(num);
+      |                       ^~~
+../Core/Src/main.c:97:23: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+21:48:02 **** Incremental Build of configuration Debug for project Lab1_Exercise ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:112:6: warning: implicit declaration of function 'setNumberOnClock' [-Wimplicit-function-declaration]
+  112 |      setNumberOnClock(num);
+      |      ^~~~~~~~~~~~~~~~
+../Core/Src/main.c:112:23: error: 'num' undeclared (first use in this function)
+  112 |      setNumberOnClock(num);
+      |                       ^~~
+../Core/Src/main.c:112:23: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+21:48:35 **** Incremental Build of configuration Debug for project Lab1_Exercise ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:117:23: error: 'num' undeclared (first use in this function)
+  117 |      setNumberOnClock(num);
+      |                       ^~~
+../Core/Src/main.c:117:23: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+21:49:48 **** Incremental Build of configuration Debug for project Lab1_Exercise ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:115:3: error: expected ',' or ';' before 'while'
+  115 |   while (1)
+      |   ^~~~~
+../Core/Src/main.c:114:7: warning: unused variable 'num' [-Wunused-variable]
+  114 |   int num = 0
+      |       ^~~
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j12 all" terminated with exit code 2. Build might be incomplete.
+21:50:03 **** Incremental Build of configuration Debug for project Lab1_Exercise ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103x6 -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "Lab1_Exercise.elf" @"objects.list"   -mcpu=cortex-m3 -T"F:\VXL\GIT Lab1\SOURCE\Lab1_Exercise\STM32F103C6UX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Lab1_Exercise.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Lab1_Exercise.elf
+ 
+arm-none-eabi-size   Lab1_Exercise.elf 
+arm-none-eabi-objdump -h -S  Lab1_Exercise.elf  > "Lab1_Exercise.list"
+arm-none-eabi-objcopy  -O ihex  Lab1_Exercise.elf  "Lab1_Exercise.hex"
+   text	   data	    bss	    dec	    hex	filename
+   4824	     20	   1572	   6416	   1910	Lab1_Exercise.elf
+arm-none-eabi-objcopy  -O binary  Lab1_Exercise.elf  "Lab1_Exercise.bin"
+Finished building: default.size.stdout
+ 
+Finished building: Lab1_Exercise.hex
+Finished building: Lab1_Exercise.bin
+ 
+Finished building: Lab1_Exercise.list
+ 
+ 
